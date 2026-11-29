@@ -203,30 +203,30 @@ function NetworkServer.bind(self: NetworkServer, eventName: string, callback: (p
 	self.callbacks[eventName] = callback
 end
 
-function NetworkServer.connectTo(self: NetworkServer, eventName: string, dictonary: { [any]: any }, methodName: string?): Signal.Connection<(Player, ...any)>
+function NetworkServer.connectTo(self: NetworkServer, eventName: string, dictionary: { [any]: any }, methodName: string?): Signal.Connection<(Player, ...any)>
 	const parsedMethodName, includeSelf = NetworkUtils.parseMethodName(if methodName ~= nil then methodName else eventName)
 	
-	const methodFn = dictonary[parsedMethodName]
+	const methodFn = dictionary[parsedMethodName]
 	assert(typeof(methodFn) == "function")
 	
 	return self:connect(if methodName ~= nil then eventName else parsedMethodName, function(player, ...)
 		if includeSelf then
-			methodFn(dictonary, player, ...)
+			methodFn(dictionary, player, ...)
 		else
 			methodFn(player, ...)
 		end
 	end)
 end
 
-function NetworkServer.bindTo(self: NetworkServer, eventName: string, dictonary: { [any]: any }, methodName: string?)
+function NetworkServer.bindTo(self: NetworkServer, eventName: string, dictionary: { [any]: any }, methodName: string?)
 	const parsedMethodName, includeSelf = NetworkUtils.parseMethodName(if methodName ~= nil then methodName else eventName)
 	
-	const methodFn = dictonary[parsedMethodName]
+	const methodFn = dictionary[parsedMethodName]
 	assert(typeof(methodFn) == "function")
 	
 	self:bind(if methodName ~= nil then eventName else parsedMethodName, function(player, ...)
 		if includeSelf then
-			return methodFn(dictonary, player, ...)
+			return methodFn(dictionary, player, ...)
 		else
 			return methodFn(player, ...)
 		end
