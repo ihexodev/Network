@@ -38,6 +38,7 @@ const coins = network:fetch("getCoins")
 const ClickService = {
 	clicks = 0
 }
+
 type ClickService = typeof(ClickService)
 
 function ClickService.addGlobalClick(self: ClickService, player: Player)
