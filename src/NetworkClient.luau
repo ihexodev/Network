@@ -115,15 +115,15 @@ function NetworkClient.connect(self: NetworkClient, eventName: string, listener:
 	return self:on(eventName):connect(listener)
 end
 
-function NetworkClient.connectTo(self: NetworkClient, eventName: string, dictonary: { [any]: any }, methodName: string?): Signal.Connection<...any>
+function NetworkClient.connectTo(self: NetworkClient, eventName: string, dictionary: { [any]: any }, methodName: string?): Signal.Connection<...any>
 	const parsedMethodName, includeSelf = NetworkUtils.parseMethodName(if methodName ~= nil then methodName else eventName)
 
-	const methodFn = dictonary[parsedMethodName]
+	const methodFn = dictionary[parsedMethodName]
 	assert(typeof(methodFn) == "function")
 
 	return self:connect(if methodName ~= nil then eventName else parsedMethodName, function(...)
 		if includeSelf then
-			methodFn(dictonary, ...)
+			methodFn(dictionary, ...)
 		else
 			methodFn(...)
 		end
