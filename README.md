@@ -49,6 +49,6 @@ function ClickService.getGlobalClicks(self: ClickService, player: Player)
 	return self.clicks
 end
 
-network:connectTo(ClickService, "add", "addGlobalClick")
-network:bindTo(ClickService, "get", "getGlobalClicks")
+network:connectTo("add", ClickService, "addGlobalClick")
+network:bindTo("get", ClickService, "getGlobalClicks")
 ```
